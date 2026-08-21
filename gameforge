@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GameForge</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b0f19;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    background: #111827;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263044;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #00ff9d;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #00ff9d;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: radial-gradient(circle at center, #17233d, #0b0f19 65%);
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #00ff9d;
+}
+
+.hero p {
+    color: #aeb7c9;
+    font-size: 18px;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 25px;
+    background: #00ff9d;
+    color: #06110c;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0,255,157,0.3);
+}
+
+section {
+    padding: 60px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+.card {
+    background: #111827;
+    border: 1px solid #263044;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.spec-box {
+    max-width: 700px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    color: #cbd5e1;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    background: #080c14;
+    color: white;
+    border: 1px solid #34405a;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #00ff9d;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #080c14;
+    border: 1px solid #34405a;
+    display: none;
+}
+
+.result h3 {
+    color: #00ff9d;
+    margin-bottom: 12px;
+}
+
+.result p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    text-align: center;
+}
+
+.feature h3 {
+    margin: 15px 0;
+    color: #00ff9d;
+}
+
+.feature p {
+    color: #9ca8ba;
+    line-height: 1.5;
+}
+
+.icon {
+    font-size: 40px;
+}
+
+.tips {
+    max-width: 900px;
+    margin: auto;
+}
+
+.tip {
+    background: #111827;
+    border: 1px solid #263044;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.tip h3 {
+    color: #00ff9d;
+    margin-bottom: 8px;
+}
+
+.tip p {
+    color: #aeb7c9;
+    line-height: 1.6;
+}
+
+.calculator {
+    max-width: 600px;
+    margin: auto;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #070a11;
+    color: #718096;
+    margin-top: 30px;
+}
+
+@media(max-width: 800px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        Game<span>Forge</span>
+    </div>
+
+    <nav>
+        <a href="#checker">PC Checker</a>
+        <a href="#features">Features</a>
+        <a href="#tips">Tips</a>
+        <a href="#calculator">Calculator</a>
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>
+        Make Your PC <span>Game Better.</span>
+    </h1>
+
+    <p>
+        GameForge helps gamers understand their PC,
+        improve performance and get better gaming settings.
+    </p>
+
+    <a href="#checker" class="btn">
+        Check My PC
+    </a>
+
+</section>
+
+
+<section id="checker">
+
+    <h2 class="section-title">
+        🎮 PC Game Checker
+    </h2>
+
+    <div class="card spec-box">
+
+        <label>Choose Your Game</label>
+
+        <select id="game">
+
+            <option value="minecraft">
+                Minecraft
+            </option>
+
+            <option value="roblox">
+                Roblox
+            </option>
+
+            <option value="valorant">
+                Valorant
+            </option>
+
+            <option value="fortnite">
+                Fortnite
+            </option>
+
+            <option value="gta5">
+                GTA V
+            </option>
+
+        </select>
+
+
+        <label>RAM (GB)</label>
+
+        <input
+            type="number"
+            id="ram"
+            placeholder="Example: 8"
+        >
+
+
+        <label>CPU Cores</label>
+
+        <input
+            type="number"
+            id="cpu"
+            placeholder="Example: 4"
+        >
+
+
+        <label>Graphics Card</label>
+
+        <select id="gpu">
+
+            <option value="integrated">
+                Integrated / Intel HD
+            </option>
+
+            <option value="low">
+                Low-end GPU
+            </option>
+
+            <option value="medium">
+                Mid-range GPU
+            </option>
+
+            <option value="high">
+                High-end GPU
+            </option>
+
+        </select>
+
+
+        <button class="btn" onclick="checkPC()">
+            Analyze My PC
+        </button>
+
+
+        <div class="result" id="result">
+
+            <h3 id="resultTitle"></h3>
+
+            <p id="resultText"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="features">
+
+    <h2 class="section-title">
+        🚀 What GameForge Does
+    </h2>
+
+    <div class="features">
+
+        <div class="card feature">
+
+            <div class="icon">⚡</div>
+
+            <h3>Performance</h3>
+
+            <p>
+                Get suggestions for improving
+                your game's performance.
+            </p>
+
+        </div>
+
+
+        <div class="card feature">
+
+            <div class="icon">🎮</div>
+
+            <h3>Game Guides</h3>
+
+            <p>
+                Find useful settings and
+                optimization tips for games.
+            </p>
+
+        </div>
+
+
+        <div class="card feature">
+
+            <div class="icon">💻</div>
+
+            <h3>PC Advice</h3>
+
+            <p>
+                Understand what your hardware
+                can handle.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="tips">
+
+    <h2 class="section-title">
+        🛠️ PC Optimization Tips
+    </h2>
+
+    <div class="tips">
+
+        <div class="tip">
+
+            <h3>1. Close Background Apps</h3>
+
+            <p>
+                Close programs you don't need while
+                gaming to free up RAM and CPU resources.
+            </p>
+
+        </div>
+
+
+        <div class="tip">
+
+            <h3>2. Lower Graphics Settings</h3>
+
+            <p>
+                If your game is lagging, try lowering
+                shadows, render distance and effects.
+            </p>
+
+        </div>
+
+
+        <div class="tip">
+
+            <h3>3. Keep Enough Storage Free</h3>
+
+            <p>
+                Try to keep some free space on your
+                Windows drive so the system has room
+                to work properly.
+            </p>
+
+        </div>
+
+
+        <div class="tip">
+
+            <h3>4. Update Graphics Drivers</h3>
+
+            <p>
+                Keeping your graphics driver updated
+                can improve compatibility with games.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="calculator">
+
+    <h2 class="section-title">
+        💾 Storage Calculator
+    </h2>
+
+    <div class="card calculator">
+
+        <label>
+            Your Drive Size (GB)
+        </label>
+
+        <input
+            type="number"
+            id="drive"
+            placeholder="Example: 500"
+        >
+
+
+        <label>
+            Used Storage (GB)
+        </label>
+
+        <input
+            type="number"
+            id="used"
+            placeholder="Example: 350"
+        >
+
+
+        <button
+            class="btn"
+            onclick="calculateStorage()"
+        >
+            Calculate
+        </button>
+
+
+        <div class="result" id="storageResult">
+
+            <h3>Storage Result</h3>
+
+            <p id="storageText"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 GameForge — Built for gamers.
+    </p>
+
+</footer>
+
+
+<script>
+
+function checkPC() {
+
+    let game = document.getElementById("game").value;
+
+    let ram = Number(
+        document.getElementById("ram").value
+    );
+
+    let cpu = Number(
+        document.getElementById("cpu").value
+    );
+
+    let gpu =
+        document.getElementById("gpu").value;
+
+    let result =
+        document.getElementById("result");
+
+    let title =
+        document.getElementById("resultTitle");
+
+    let text =
+        document.getElementById("resultText");
+
+
+    if (!ram || !cpu) {
+
+        result.style.display = "block";
+
+        title.innerText =
+            "⚠️ Missing Information";
+
+        text.innerText =
+            "Please enter your RAM and CPU core count.";
+
+        return;
+    }
+
+
+    let score = 0;
+
+
+    // RAM score
+
+    if (ram >= 16) {
+
+        score += 3;
+
+    } else if (ram >= 8) {
+
+        score += 2;
+
+    } else if (ram >= 4) {
+
+        score += 1;
+
+    }
+
+
+    // CPU score
+
+    if (cpu >= 8) {
+
+        score += 3;
+
+    } else if (cpu >= 4) {
+
+        score += 2;
+
+    } else {
+
+        score += 1;
+
+    }
+
+
+    // GPU score
+
+    if (gpu === "high") {
+
+        score += 3;
+
+    } else if (gpu === "medium") {
+
+        score += 2;
+
+    } else {
+
+        score += 1;
+
+    }
+
+
+    let gameName = "";
+
+    if (game === "minecraft") {
+
+        gameName = "Minecraft";
+
+    } else if (game === "roblox") {
+
+        gameName = "Roblox";
+
+    } else if (game === "valorant") {
+
+        gameName = "Valorant";
+
+    } else if (game === "fortnite") {
+
+        gameName = "Fortnite";
+
+    } else {
+
+        gameName = "GTA V";
+
+    }
+
+
+    let recommendation = "";
+
+
+    if (score >= 8) {
+
+        recommendation =
+            "Your PC looks strong for this game. " +
+            "You should be able to use medium-to-high settings. " +
+            "For maximum FPS, reduce shadows and unnecessary effects.";
+
+    }
+
+    else if (score >= 5) {
+
+        recommendation =
+            "Your PC should be okay for this game. " +
+            "Try low-to-medium graphics settings. " +
+            "Lowering shadows and view distance can improve FPS.";
+
+    }
+
+    else {
+
+        recommendation =
+            "Your PC may struggle with this game. " +
+            "Use the lowest graphics settings, close background apps, " +
+            "and reduce resolution if necessary.";
+
+    }
+
+
+    result.style.display = "block";
+
+    title.innerText =
+        "🎮 " + gameName + " Recommendation";
+
+    text.innerText =
+        recommendation;
+
+}
+
+
+function calculateStorage() {
+
+    let drive =
+        Number(
+            document.getElementById("drive").value
+        );
+
+    let used =
+        Number(
+            document.getElementById("used").value
+        );
+
+    let result =
+        document.getElementById("storageResult");
+
+    let text =
+        document.getElementById("storageText");
+
+
+    if (!drive || !used || used > drive) {
+
+        result.style.display = "block";
+
+        text.innerText =
+            "Please enter valid storage values.";
+
+        return;
+
+    }
+
+
+    let free = drive - used;
+
+    let percentage =
+        Math.round(
+            (free / drive) * 100
+        );
+
+
+    result.style.display = "block";
+
+
+    text.innerText =
+        "You have " +
+        free +
+        " GB free (" +
+        percentage +
+        "% of your drive).";
+
+}
+
+</script>
+
+</body>
+</html>
